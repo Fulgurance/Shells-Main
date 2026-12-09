@@ -1,172 +1,102 @@
-DEFAULT_CONFIGURATION
-    FILE_USER
-        root
-    FILE_GROUP
-        root
-    FILE_MODE
-        0644
-    DIRECTORY_USER
-        root
-    DIRECTORY_GROUP
-        root
-    DIRECTORY_MODE
-        0755
-    CAPABILITIES
-    ACL
-    SELINUX
-        LABEL
-            policy
+DEFAULTCONFIGURATION
+    fileUser:       root
+    fileGroup:      root
+    fileMode:       0644
+    directoryUser:  root
+    directoryGroup: root
+    directoryMode:  0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
 DESCRIPTORS
-    ENTRY
-        TARGET
-            /etc/profile.d
-        TYPE
-            directory
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/profile.d
+    type:         directory
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /bin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /bin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/init.d/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/init.d/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/local.d/*.start
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/local.d/*.start
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/local.d/*.stop
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/local.d/*.stop
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /sbin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/bin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/bin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/libexec/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/libexec/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/sbin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
