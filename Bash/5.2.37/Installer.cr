@@ -306,8 +306,6 @@ class Target < ISM::Software
         end
 
         if !passEnabled
-            runChownCommand("root:root /etc/profile.d")
-            runChmodCommand("0755 /etc/profile.d")
         end
     end
 
