@@ -291,11 +291,9 @@ class Target < ISM::Software
             fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/issue",issueData)
         end
 
-        if option("Pass1")
-            makeLink(   target: "bash",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/sh",
-                        type:   :symbolicLink)
-        end
+        makeLink(   target: "bash",
+                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/sh",
+                    type:   :symbolicLink)
     end
 
     def deploy
