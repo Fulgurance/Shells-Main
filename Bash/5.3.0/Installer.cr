@@ -291,9 +291,11 @@ class Target < ISM::Software
             fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/issue",issueData)
         end
 
-        makeLink(   target: "bash",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/sh",
-                    type:   :symbolicLink)
+        if option("Pass1")
+            makeLink(   target: "bash",
+                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/sh",
+                        type:   :symbolicLink)
+        end
     end
 
     def deploy
@@ -301,9 +303,6 @@ class Target < ISM::Software
 
         if !option("Pass1")
             runDircolorsCommand("-p > /etc/dircolors")
-        end
-
-        if !passEnabled
         end
     end
 
