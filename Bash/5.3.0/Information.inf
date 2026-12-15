@@ -23,11 +23,10 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
-    active: false
     dependencies:
         @BaseLibraries-Main:Ncurses>=6.4.0(Pass1)
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES
