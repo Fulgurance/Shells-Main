@@ -3913,7 +3913,7 @@ INDEX
     port: QtLibraries-Main
     name: Qtbase
     version: 6.10.0
-    checksum: 95d594018b08edd4a11339746e47d2ae7dad82338f6a9c0bba5370dc7d56275b8eb6e91daf40e70cda29d5f0529570c8a7940811b4d764c28c3365ed31a18d84
+    checksum: 7842fd0139193631cb5726045fc5abad14eae9911f1bbd9ff7fa27ca02f2f305ef95f15f54e8b6f6fb751d74b6965b3a68e5cbde6b5dccd90ce6216ac1ccc764
     branches:
         option: ""
         offset: 106794
@@ -3958,7 +3958,7 @@ INDEX
     port: QtLibraries-Main
     name: Qtbase
     version: 6.7.3
-    checksum: 87a7e24c40c0011d8dedc66ee9126d3a2ceddc4cecb1b6612be2dea7b3c30da013622c5944b23011826e2005b56e475f8683108ae0d1d65ead3981248f8efe7c
+    checksum: 6f494f516cbf170664abc429a4a9c95adae7995ff39ad975f208a46041ff485f06c5c97ebd8a73fece2efdff145f668a7b183416392ef1722822d43abd8025c0
     branches:
         option: ""
         offset: 108616
@@ -4003,7 +4003,7 @@ INDEX
     port: QtLibraries-Main
     name: Qtbase
     version: 5.15.18
-    checksum: 5fe6b293a2410921d8bfd7a28453ffcc8a99cb3735a61d2b6fff0158386fb7267f075c1fd41f8eacde9489b44ec56a563de17bfa1bce7d02ad9c548d0c0be3cf
+    checksum: 0658e6ce40f57af0ead4ead86cbb4673c10db4eb4f9a1fef57b7fc9c62a151c0a2f074951f69590207e2ff69159f04b5d3ab680909fa90daa005b1871dd8282a
     branches:
         option: ""
         offset: 110438
@@ -4042,7 +4042,7 @@ INDEX
     port: QtLibraries-Main
     name: Qtbase
     version: 5.15.16
-    checksum: 38d05747a5bbe3f65a9c8ceee1a7ed7cb0ae7a9711fd9bc07f4c9544d1404c3fed6e70813cf0b4257d1b9a920ac3bdce3238b7d19a1d5a174e4de42b33b71d05
+    checksum: b34b14320c87cf1d213ccb8b660cbe1f69190f862ef3f6a6340fb2b660e9372c99bbe7c72191ccffac832f1cbad47d69bb43c5622f64181422afea556e1176a0
     branches:
         option: ""
         offset: 111949
@@ -5236,7 +5236,7 @@ INDEX
     port: ProgrammingLanguages-Main
     name: Llvm
     version: 21.1.5
-    checksum: 2dde8ccee81192aee5492f80507bea6d648498b84a9e759af6ab9b81ae243bf5c1046795bcc790dae7f31b11028e4d38dcac23c445f87146ffc2bbda2650dc5a
+    checksum: 32c9319ad8da23e0b158052013233d57397f78ea5b0210d9ce8ce5cab31ed55b3e0fc50f6921cf5c078bd5fbdabfcc951addc7c4b1998c364973ece3ca67f5ea
     branches:
         option: ""
         offset: 148406
@@ -5245,7 +5245,7 @@ INDEX
     port: ProgrammingLanguages-Main
     name: Llvm
     version: 18.1.8
-    checksum: 36847c75fd52ffdb093eb77fe7b3839ccdcb9cf30be1bfb93ecead8b0857e7e0f99929ff9a6cb7ac8191d616cdb27aa5bfc097e2251bd6f2fd15bbc4556c53f4
+    checksum: 5085042c31514ccb4b800557397780af8030d1b937bdd6db00b9a66540cc248b84d252ec67b2da201ab11777356f1cbcf260ccc39c5b3b072f4e2e6dff2d73b1
     branches:
         option: ""
         offset: 148561
@@ -5254,7 +5254,7 @@ INDEX
     port: ProgrammingLanguages-Main
     name: Llvm
     version: 16.0.5
-    checksum: 30e2aa66b6c14bcb66c252190ce2fa7213e3bfe2c822835b94a0a0bd8db14b6da9050e061516da4964fe1645bcd5aea0703cfd025fad13e5b59b9ab72c717fd1
+    checksum: 18f76db6c8352a7c1685f4c7901896c24bfb2ea7e77bbe5627ebe04bbc98ad3bbf0a17670838293c6d3dd1d731f526153c5fc3c495927ef7d8e077e1331caad4
     branches:
         option: ""
         offset: 148716
