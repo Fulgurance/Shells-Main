@@ -6,7 +6,7 @@ class Target < ISM::Software
         if option("Pass1")
             configureSource(arguments:  "--prefix=/usr                                                  \
                                         --build=$(sh support/config.guess)                              \
-                                        --host=#{Ism.settings.chrootSystemTarget}                             \
+                                        --host=#{chrootSystemTarget}                             \
                                         bash_cv_strtold_broken=no                                       \
                                         --without-bash-malloc",
                         path:           buildDirectoryPath)
@@ -29,13 +29,13 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
         if !option("Pass1")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/skel/")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}root/")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/skel/")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}root/")
 
             profileData = <<-CODE
             pathremove () {
@@ -104,7 +104,7 @@ class Target < ISM::Software
 
             unset script
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile",profileData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile",profileData)
 
             bashrcData = <<-CODE
             alias ls='ls --color=auto'
@@ -122,7 +122,7 @@ class Target < ISM::Software
 
             unset RED GREEN NORMAL
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/bashrc",bashrcData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/bashrc",bashrcData)
 
             completionData = <<-CODE
             if [ -f /usr/share/bash-completion/bash_completion ]; then
@@ -150,7 +150,7 @@ class Target < ISM::Software
                 fi
             fi
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/completion.sh",completionData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/completion.sh",completionData)
 
             dircolorsData = <<-CODE
             if [ -f "/etc/dircolors" ] ; then
@@ -164,7 +164,7 @@ class Target < ISM::Software
             alias ls='ls --color=auto'
             alias grep='grep --color=auto'
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/dircolors.sh",dircolorsData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/dircolors.sh",dircolorsData)
 
             extrapathData = <<-CODE
             if [ -d /usr/local/lib/pkgconfig ] ; then
@@ -184,7 +184,7 @@ class Target < ISM::Software
             pathappend /usr/share/man  MANPATH
             pathappend /usr/share/info INFOPATH
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/extrapath.sh",extrapathData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/extrapath.sh",extrapathData)
 
             readlineData = <<-CODE
             if [ -z "$INPUTRC" -a ! -f "$HOME/.inputrc" ] ; then
@@ -192,7 +192,7 @@ class Target < ISM::Software
             fi
             export INPUTRC
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/readline.sh",readlineData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/readline.sh",readlineData)
 
             umaskData = <<-CODE
             if [ "$(id -gn)" = "$(id -un)" -a $EUID -gt 99 ] ; then
@@ -201,12 +201,12 @@ class Target < ISM::Software
                 umask 022
             fi
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/umask.sh",umaskData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/umask.sh",umaskData)
 
             i18nData = <<-CODE
             #export LANG=<ll>_<CC>.<charmap><@modifiers>
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/i18n.sh",i18nData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/i18n.sh",i18nData)
 
             skelBashrcData = <<-CODE
             if [ -f "/etc/bashrc" ] ; then
@@ -215,10 +215,10 @@ class Target < ISM::Software
 
             #export LANG=<ll>_<CC>.<charmap><@modifiers>
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/skel/.bashrc",skelBashrcData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/skel/.bashrc",skelBashrcData)
 
-            if !File.exists?("#{Ism.settings.rootPath}root/.bashrc")
-                fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}root/.bashrc",skelBashrcData)
+            if !File.exists?("#{rootPath}root/.bashrc")
+                fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}root/.bashrc",skelBashrcData)
             end
 
             skelBashProfileData = <<-CODE
@@ -230,21 +230,21 @@ class Target < ISM::Software
                 pathprepend $HOME/bin
             fi
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/skel/.bash_profile",skelBashProfileData)
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}root/.bash_profile",skelBashProfileData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/skel/.bash_profile",skelBashProfileData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}root/.bash_profile",skelBashProfileData)
 
             skelBashLogoutData = <<-CODE
             # Personal calls on logout.
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/skel/.bash_logout",skelBashLogoutData)
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}root/.bash_logout",skelBashLogoutData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/skel/.bash_logout",skelBashLogoutData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}root/.bash_logout",skelBashLogoutData)
 
 
             shellData = <<-CODE
             /bin/sh
             /bin/bash
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/shells",shellData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/shells",shellData)
 
             inputrcData = <<-CODE
             # Allow the command prompt to wrap to the next line
@@ -283,17 +283,17 @@ class Target < ISM::Software
             "\\e[H": beginning-of-line
             "\\e[F": end-of-line
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/inputrc",inputrcData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/inputrc",inputrcData)
 
             issueData = <<-CODE
             \\n (\\s \\m \\r) \\t
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/issue",issueData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/issue",issueData)
         end
 
         if option("Pass1")
             makeLink(   target: "bash",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/sh",
+                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/sh",
                         type:   :symbolicLink)
         end
     end
