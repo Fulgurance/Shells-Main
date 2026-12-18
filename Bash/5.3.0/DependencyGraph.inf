@@ -3919,7 +3919,7 @@ INDEX
     port: QtLibraries-Main
     name: Qtbase
     version: 6.10.0
-    checksum: 9b0e348eb3f3cee0cd36768c80df594a7b799e9b7732cf7f2ca95fa0fed063e966e4d68acfe90aec55c1170ed796ceec956e020d1bc5e4b3625620035a5004f3
+    checksum: f323125aaf873339448000f4876dfc9a72bbfa8294547fc9ca0e3460ab4a3a174d53f2edb4c500919cf0044aeb700629d4236a0ef1dd48ff28eb0b0c473f8e80
     branches:
         option: ""
         offset: 107104
@@ -3967,7 +3967,7 @@ INDEX
     port: QtLibraries-Main
     name: Qtbase
     version: 6.7.3
-    checksum: 9850209bf67b268c943249f0362f75f52becac2915002a893927098eb89c6c3530d7288a74470bc8c9b19241a6a18a687b1081ba88a9bf7b577aaff9adc78f94
+    checksum: 1553ec4a83e6aaeeed9c7314720dccdcbd0356984572cce5c762cc7ad841de9d5d9a962eb81883397f5828d863b400342deca0d51da3dd4e73ebba1e56a93658
     branches:
         option: ""
         offset: 109081
@@ -4015,7 +4015,7 @@ INDEX
     port: QtLibraries-Main
     name: Qtbase
     version: 5.15.18
-    checksum: 0658e6ce40f57af0ead4ead86cbb4673c10db4eb4f9a1fef57b7fc9c62a151c0a2f074951f69590207e2ff69159f04b5d3ab680909fa90daa005b1871dd8282a
+    checksum: ec3b16d4590307028dbcec3292f3994ef821731dc2cd96823f84f84ac3f8f76cfcf8ff31dedc98779cf336d8be1fce78e314f162a580d0ed201c424c5bb4e94d
     branches:
         option: ""
         offset: 111058
@@ -4054,7 +4054,7 @@ INDEX
     port: QtLibraries-Main
     name: Qtbase
     version: 5.15.16
-    checksum: b34b14320c87cf1d213ccb8b660cbe1f69190f862ef3f6a6340fb2b660e9372c99bbe7c72191ccffac832f1cbad47d69bb43c5622f64181422afea556e1176a0
+    checksum: 98b17552083474daed91b10815070f087a60640adde6c7e3da5dda8bd3370fddd00767424e19200831468932dd0a9a144744e684c7be7f0c8c4137ffd742b643
     branches:
         option: ""
         offset: 112569
