@@ -240,12 +240,6 @@ class Target < ISM::Software
             fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}root/.bash_logout",skelBashLogoutData)
 
 
-            shellData = <<-CODE
-            /bin/sh
-            /bin/bash
-            CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/shells",shellData)
-
             inputrcData = <<-CODE
             # Allow the command prompt to wrap to the next line
             set horizontal-scroll-mode Off
@@ -291,11 +285,9 @@ class Target < ISM::Software
             fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/issue",issueData)
         end
 
-        if option("Pass1")
-            makeLink(   target: "bash",
-                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/sh",
-                        type:   :symbolicLink)
-        end
+        makeLink(   target: "bash",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/sh",
+                    type:   :symbolicLinkByOverwrite)
     end
 
     def deploy
