@@ -1,5 +1,3 @@
-PORT
-    Shells-Main
 NAME
     Bash
 VERSION
@@ -7,14 +5,14 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    The GNU Bourne Again SHell
+    Runs shell scripts and interprets interactive commands with GNU Bash extensions.
 WEBSITE
     https://www.gnu.org/software/bash/
 DEPENDENCIES
     @ProgrammingTools-Main:Binutils>=2.43.0
     @ProgrammingTools-Main:Bison>=3.8.2
     @ProgrammingTools-Main:Gcc>=14.2.0
-    @Components-Main:C-Library>=0.2.0
+    Component:C-Library
     @Utilities-Main:Grep>=3.11.0
     @BaseLibraries-Main:Ncurses>=6.5.0
     @BaseLibraries-Main:Readline>=8.2.0
@@ -27,3 +25,5 @@ OPTIONS
 SHELLS
     /bin/sh
     /bin/bash
+COMPONENTS
+    name: Shell

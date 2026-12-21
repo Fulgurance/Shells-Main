@@ -96,12 +96,6 @@ class Target < ISM::Software
                     fi
             done
 
-            for i in $(locale); do
-                unset ${i%=*}
-            done
-
-            export LC_ALL=C.UTF-8
-
             unset script
             CODE
             fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile",profileData)
@@ -115,10 +109,6 @@ class Target < ISM::Software
             GREEN="\\[\\e[1;32m\\]"
 
             PS1='\\[\\e[1m\\]\\$\\[\\e[0m\\] \\[\\e[38;5;129;1m\\]\\H\\[\\e[39m\\]|\\[\\e[38;5;203m\\]\\u\\[\\e[0m\\] \\[\\e[38;5;214m\\]${PWD}\\[\\e[0m\\] \\n\\[\\e[38;5;82;1m\\]>\\[\\e[38;5;82m\\]_\\[\\e[0m\\] '
-
-            for i in $(locale); do
-                unset ${i%=*}
-            done
 
             unset RED GREEN NORMAL
             CODE
@@ -204,7 +194,14 @@ class Target < ISM::Software
             fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/umask.sh",umaskData)
 
             i18nData = <<-CODE
-            #export LANG=<ll>_<CC>.<charmap><@modifiers>
+            if [ -r /etc/locale.conf ]; then
+                while IFS='=' read -r key value; do
+                    if [ "$key" = LANG ] && [ -n "$value" ]; then
+                        export LANG="$value"
+                    fi
+                done < /etc/locale.conf
+                unset key value
+            fi
             CODE
             fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/profile.d/i18n.sh",i18nData)
 
@@ -213,7 +210,6 @@ class Target < ISM::Software
                 source /etc/bashrc
             fi
 
-            #export LANG=<ll>_<CC>.<charmap><@modifiers>
             CODE
             fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/skel/.bashrc",skelBashrcData)
 
