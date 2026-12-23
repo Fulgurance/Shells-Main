@@ -28,6 +28,11 @@ SHELLS
 COMPONENTS
     name: Shell
 ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
     name: ConfigGuess
     type: Script
     location: Source
@@ -38,3 +43,10 @@ ALLOWEDLOCALTOOLS
 
 CONFIGURATIONFILES
     path: /root/.bashrc
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --build=${triplet} --host=${chrootSystemTarget} bash_cv_strtold_broken=no --without-bash-malloc
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr --docdir=/usr/share/doc/${versionName} --without-bash-malloc bash_cv_strtold_broken=no --with-installed-readline
+    phases: Configure

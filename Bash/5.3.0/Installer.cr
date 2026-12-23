@@ -4,19 +4,21 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--prefix=/usr                                                  \
-                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}                              \
-                                        --host=#{chrootSystemTarget}                             \
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                                                  \
+                                     --build=#{getLocalToolOutput(name: "ConfigGuess")}                              \
+                                     --host=#{chrootSystemTarget}                             \
                                         bash_cv_strtold_broken=no                                       \
-                                        --without-bash-malloc",
-                        path:           buildPath)
+                                     --without-bash-malloc",
+                         path: buildPath)
         else
-            runConfigureCommand(arguments:  "--prefix=/usr                          \
-                                        --docdir=/usr/share/doc/#{versionName}  \
-                                        --without-bash-malloc                   \
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                          \
+                                     --docdir=/usr/share/doc/#{versionName}  \
+                                     --without-bash-malloc                   \
                                         bash_cv_strtold_broken=no               \
-                                        --with-installed-readline",
-                            path:       buildPath)
+                                     --with-installed-readline",
+                         path: buildPath)
         end
     end
     
