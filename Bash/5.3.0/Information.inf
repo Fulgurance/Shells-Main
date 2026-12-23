@@ -35,3 +35,6 @@ ALLOWEDLOCALTOOLS
     checksum: 665f24c57d8e390e2a68ca5bd781389f83b646b2aaa8032b409c1257b7501f4c104d5c4721497e0053b00222a5f723e6b2ddd2b796474fcbb33a777a3943e506
     passes: Pass1
     phases: Configure
+
+CONFIGURATIONFILES
+    path: /root/.bashrc

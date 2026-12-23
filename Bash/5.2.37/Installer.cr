@@ -213,9 +213,7 @@ class Target < ISM::Software
             CODE
             writeFile(path: "#{stagedPath}etc/skel/.bashrc",data: skelBashrcData)
 
-            if !pathExists?(path: "/root/.bashrc", type: :target)
-                writeFile(path: "#{stagedPath}root/.bashrc",data: skelBashrcData)
-            end
+            writeFile(path: "#{stagedPath}root/.bashrc",data: skelBashrcData)
 
             skelBashProfileData = <<-CODE
             if [ -f "$HOME/.bashrc" ] ; then
