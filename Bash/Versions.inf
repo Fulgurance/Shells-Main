@@ -1,0 +1,9 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: Main
+    releases:
+        3.0.0
+        5.2.15
+        5.2.37
+        5.3.0

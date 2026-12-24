@@ -13,10 +13,10 @@ DEPENDENCIES
     @ProgrammingTools-Main:Bison>=3.8.2
     @ProgrammingTools-Main:Gcc>=14.2.0
     Component:C-Library
-    @Utilities-Main:Grep>=3.11.0
+    @Utilities-Main:Grep>=3.11
     @BaseLibraries-Main:Ncurses>=6.5.0
-    @BaseLibraries-Main:Readline>=8.2.0
-    @Utilities-Main:Sed>=4.9.0
+    @BaseLibraries-Main:Readline>=8.2
+    @Utilities-Main:Sed>=4.9
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
