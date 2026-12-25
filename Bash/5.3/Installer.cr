@@ -1,5 +1,5 @@
 class Target < ISM::Software
-    
+
     def configure
         super
 
@@ -21,13 +21,13 @@ class Target < ISM::Software
                          path: buildPath)
         end
     end
-    
+
     def build
         super
 
         runMakeCommand(path: buildPath)
     end
-    
+
     def prepareInstallation
         super
 
@@ -103,6 +103,58 @@ class Target < ISM::Software
             writeFile(path: "#{stagedPath}etc/profile",data: profileData)
 
             bashrcData = <<-CODE
+            alias ls='ls --color=auto'
+            alias grep='grep --color=auto'
+
+            NORMAL="\\[\\e[0m\\]"
+            RED="\\[\\e[1;31m\\]"
+            GREEN="\\[\\e[1;32m\\]"
+
+            PS1='\\[\\e[1m\\]\\$\\[\\e[0m\\] \\[\\e[38;5;129;1m\\]\\H\\[\\e[39m\\]|\\[\\e[38;5;203m\\]\\u\\[\\e[0m\\] \\[\\e[38;5;214m\\]${PWD}\\[\\e[0m\\] \\n\\[\\e[38;5;82;1m\\]>\\[\\e[38;5;82m\\]_\\[\\e[0m\\] '
+
+            unset RED GREEN NORMAL
+            CODE
+            writeFile(path: "#{stagedPath}etc/bashrc",data: bashrcData)
+
+            completionData = <<-CODE
+            if [ -f /usr/share/bash-completion/bash_completion ]; then
+
+                if [ -n "${BASH_VERSION-}" -a -n "${PS1-}" -a -z "${BASH_COMPLETION_VERSINFO-}" ]; then
+
+                    if [ ${BASH_VERSINFO[0]} -gt 4 ] || \\
+                    [ ${BASH_VERSINFO[0]} -eq 4 -a ${BASH_VERSINFO[1]} -ge 1 ]; then
+                    [ -r "${XDG_CONFIG_HOME:-$HOME/.config}/bash_completion" ] && \\
+                            . "${XDG_CONFIG_HOME:-$HOME/.config}/bash_completion"
+                        if shopt -q progcomp && [ -r /usr/share/bash-completion/bash_completion ]; then
+                            . /usr/share/bash-completion/bash_completion
+                        fi
+                    fi
+                fi
+
+                else
+
+                if shopt -q progcomp; then
+                    for script in /etc/bash_completion.d/* ; do
+                        if [ -r $script ] ; then
+                            . $script
+                        fi
+                    done
+                fi
+            fi
+            CODE
+            writeFile(path: "#{stagedPath}etc/profile.d/completion.sh",data: completionData)
+
+            dircolorsData = <<-CODE
+            if command -v dircolors >/dev/null 2>&1; then
+                if [ -f "$HOME/.dircolors" ]; then
+                    eval "$(dircolors -b "$HOME/.dircolors")"
+                elif [ -f /etc/dircolors ]; then
+                    eval "$(dircolors -b /etc/dircolors)"
+                else
+                    eval "$(dircolors -b)"
+                fi
+            fi
+
             alias ls='ls --color=auto'
             alias grep='grep --color=auto'
 
@@ -235,7 +287,6 @@ class Target < ISM::Software
             writeFile(path: "#{stagedPath}etc/skel/.bash_logout",data: skelBashLogoutData)
             writeFile(path: "#{stagedPath}root/.bash_logout",data: skelBashLogoutData)
 
-
             inputrcData = <<-CODE
             # Allow the command prompt to wrap to the next line
             set horizontal-scroll-mode Off
@@ -284,14 +335,6 @@ class Target < ISM::Software
         createSymlink(   target: "bash",
                     path:   "#{stagedPath}usr/bin/sh",
                     type:   :symbolicLinkByOverwrite)
-    end
-
-    def deploy
-        super
-
-        if !option(name: "Pass1")
-            runDircolorsCommand(arguments: "-p > /etc/dircolors")
-        end
     end
 
 end
