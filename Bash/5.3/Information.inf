@@ -10,22 +10,37 @@ WEBSITE
     https://www.gnu.org/software/bash/
 DEPENDENCIES
     @ProgrammingTools-Main:Bison>=3.8.2
+
     Component:C-Library
+
     @Utilities-Main:Grep>=3.11
+
     @BaseLibraries-Main:Ncurses>=6.5.0
+
     @BaseLibraries-Main:Readline>=8.2
+
     @Utilities-Main:Sed>=4.9
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Binutils>=2.43.0
+
     @ProgrammingTools-Main:Bison>=3.8.2
+
     @ProgrammingTools-Main:Gcc>=14.2.0
+
     Component:C-Library
+
     @Utilities-Main:Grep>=3.11
+
     @BaseLibraries-Main:Ncurses>=6.5.0
+
     @BaseLibraries-Main:Readline>=8.2
+
     @Utilities-Main:Sed>=4.9
+
     @Shells-Main:Bash
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
@@ -40,6 +55,7 @@ OPTIONS
         @ProgrammingTools-Main:Make
 SHELLS
     /bin/sh
+
     /bin/bash
 COMPONENTS
     name: Shell
@@ -49,6 +65,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+
     name: ConfigGuess
     type: Script
     location: Source
@@ -63,6 +80,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --build=${triplet} --host=${targetTriplet} bash_cv_strtold_broken=no --without-bash-malloc
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr --docdir=/usr/share/doc/${versionName} --without-bash-malloc bash_cv_strtold_broken=no --with-installed-readline
     phases: Configure
