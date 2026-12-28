@@ -9,6 +9,13 @@ DESCRIPTION
 WEBSITE
     https://www.gnu.org/software/bash/
 DEPENDENCIES
+    @ProgrammingTools-Main:Bison>=3.8.2
+    Component:C-Library
+    @Utilities-Main:Grep>=3.11
+    @BaseLibraries-Main:Ncurses>=6.5.0
+    @BaseLibraries-Main:Readline>=8.2
+    @Utilities-Main:Sed>=4.9
+BUILDDEPENDENCIES
     @ProgrammingTools-Main:Binutils>=2.43.0
     @ProgrammingTools-Main:Bison>=3.8.2
     @ProgrammingTools-Main:Gcc>=14.2.0
@@ -17,11 +24,20 @@ DEPENDENCIES
     @BaseLibraries-Main:Ncurses>=6.5.0
     @BaseLibraries-Main:Readline>=8.2
     @Utilities-Main:Sed>=4.9
+    @Shells-Main:Bash
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @BaseLibraries-Main:Ncurses>=6.4.0(Pass1)
+    buildDependencies:
+        @Shells-Main:Bash
+        @ProgrammingTools-Main:Binutils
+        @Utilities-Main:Coreutils
+        @ProgrammingTools-Main:Gcc
+        @ProgrammingTools-Main:Make
 SHELLS
     /bin/sh
     /bin/bash
@@ -45,7 +61,7 @@ CONFIGURATIONFILES
     path: /root/.bashrc
 ALLOWEDARGUMENTS
     tool: Configure
-    sequence: --prefix=/usr --build=${triplet} --host=${chrootSystemTarget} bash_cv_strtold_broken=no --without-bash-malloc
+    sequence: --prefix=/usr --build=${triplet} --host=${targetTriplet} bash_cv_strtold_broken=no --without-bash-malloc
     phases: Configure
     tool: Configure
     sequence: --prefix=/usr --docdir=/usr/share/doc/${versionName} --without-bash-malloc bash_cv_strtold_broken=no --with-installed-readline

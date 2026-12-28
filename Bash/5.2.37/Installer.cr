@@ -7,7 +7,7 @@ class Target < ISM::Software
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                                                  \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}                              \
-                                     --host=#{chrootSystemTarget}                             \
+                                     --host=#{targetTriplet}                             \
                                         bash_cv_strtold_broken=no                                       \
                                      --without-bash-malloc",
                          path: buildPath)
