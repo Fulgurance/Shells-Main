@@ -10,7 +10,7 @@ class Target < ISM::Software
                                      --host=#{targetTriplet}                             \
                                         bash_cv_strtold_broken=no                                       \
                                      --without-bash-malloc",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         else
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                          \
@@ -18,21 +18,21 @@ class Target < ISM::Software
                                      --without-bash-malloc                   \
                                         bash_cv_strtold_broken=no               \
                                      --with-installed-readline",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         end
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         if !option(name: "Pass1")
             createDirectory(path: "#{stagedPath}etc/profile.d")
