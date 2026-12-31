@@ -69,3 +69,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --docdir=/usr/share/doc/${versionName} --without-bash-malloc bash_cv_strtold_broken=no --with-installed-readline
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd
